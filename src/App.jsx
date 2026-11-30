@@ -14,6 +14,7 @@ import OrderHistory from './pages/OrderHistory';
 import OrderDetails from './pages/OrderDetails';
 import Login from './pages/Login';
 import NotFound from './pages/NotFound';
+import Register from './pages/Register';
 
 function App() {
   // Shared state: { [cookieId]: quantity }
@@ -127,6 +128,8 @@ function App() {
         />
         <Route path="login" element={<Login onLogin={handleLogin} />} />
 
+        <Route path="register" element={<Register onLogin={handleLogin} />} />
+        
         <Route
           element={
             <RequireAuth currentUser={currentUser} authLoading={authLoading} />
