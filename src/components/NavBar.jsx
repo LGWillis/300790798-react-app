@@ -22,7 +22,10 @@ function NavBar({ links, currentUser, authLoading, onLogout }) {
               </button>
             </>
           ) : (
-            <NavLink to="/login">Log In</NavLink>
+            <>
+              <NavLink to="/login">Log In</NavLink>
+              <NavLink to="/register">Sign Up</NavLink>
+            </>
           ))}
       </div>
     </nav>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { login } from '../api';
 
 function Login({ onLogin }) {
@@ -52,6 +52,13 @@ function Login({ onLogin }) {
         </p>
       )}
       
+      {location.state?.registered && (
+        <p className="form-message" role="status">
+          Your account was created, but we couldn't log you in automatically.
+          Please log in.
+        </p>
+      )}
+
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="login-email">Email</label>
         <input
@@ -81,6 +88,13 @@ function Login({ onLogin }) {
           {submitting ? 'Logging in...' : 'Log In'}
         </button>
       </form>
+
+      <p className="auth-switch">
+        New here?{' '}
+        <Link to="/register" state={location.state}>
+          Create an account
+        </Link>
+      </p>
     </section>
   );
 }
