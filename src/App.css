@@ -253,6 +253,15 @@ button:disabled {
   color: #8a1c1c;
 }
 
+.form-hint {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.auth-switch {
+  margin-top: 1rem;
+}
+
 @media (min-width: 700px) {
   main {
     display: grid;
@@ -265,6 +274,7 @@ button:disabled {
   #cookie-details,
   #not-found,
   #login,
+  #register,
   #checkout,
   #orders,
   #order-details,
