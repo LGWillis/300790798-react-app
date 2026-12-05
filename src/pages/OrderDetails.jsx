@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getOrder } from '../api';
+import { cancelOrder, getOrder } from '../api';
+import { statusLabel } from '../orderUtils';
 import AccessDenied from '../components/AccessDenied';
 import NotFound from './NotFound';
 
@@ -9,6 +10,9 @@ function OrderDetails({ onSessionExpired }) {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [failure, setFailure] = useState(null);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState('');
 
   useEffect(() => {
     let ignore = false;
@@ -33,6 +37,27 @@ function OrderDetails({ onSessionExpired }) {
       ignore = true;
     };
   }, [id, onSessionExpired]);
+
+  async function handleCancel() {
+    setCancelError('');
+    setCancelling(true);
+
+    try {
+      const result = await cancelOrder(order.id);
+      setOrder((current) => ({ ...current, status: result.status }));
+      setConfirmingCancel(false);
+    } catch (err) {
+      if (err.status === 401) {
+        onSessionExpired();
+        return;
+      }
+      setCancelError(
+        err.status === 403 ? 'You can only cancel your own orders.' : err.message
+      );
+    } finally {
+      setCancelling(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -73,6 +98,7 @@ function OrderDetails({ onSessionExpired }) {
     <section id="order-details">
       <h2>Order #{order.id}</h2>
       <p>Placed {new Date(order.createdAt).toLocaleString()}</p>
+      <p><strong>Status:</strong> {statusLabel(order.status)}</p>
 
       <ul className="cookie-list">
         {order.items.map((item) => (
@@ -84,6 +110,37 @@ function OrderDetails({ onSessionExpired }) {
       </ul>
 
       <p><strong>Total:</strong> ${order.total.toFixed(2)}</p>
+
+      {order.status === 'placed' && (
+        <div className="order-actions">
+          {confirmingCancel ? (
+            <>
+              <strong>Cancel this order? This can't be undone.</strong>
+              <button type="button" onClick={handleCancel} disabled={cancelling}>
+                {cancelling ? 'Cancelling...' : 'Yes, cancel order'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmingCancel(false)}
+                disabled={cancelling}
+              >
+                Keep order
+              </button>
+            </>
+          ) : (
+            <button type="button" onClick={() => setConfirmingCancel(true)}>
+              Cancel Order
+            </button>
+          )}
+        </div>
+      )}
+
+      {cancelError && (
+        <p className="form-message error" role="alert">
+          {cancelError}
+        </p>
+      )}
+
       <p><Link to="/my-orders">← Back to My Orders</Link></p>
     </section>
   );
