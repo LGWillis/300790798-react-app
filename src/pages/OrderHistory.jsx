@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyOrders } from '../api';
+import { statusLabel } from '../orderUtils';
 
 function OrderHistory({ onSessionExpired }) {
   const [orders, setOrders] = useState([]);
@@ -57,7 +58,7 @@ function OrderHistory({ onSessionExpired }) {
           {orders.map((order) => (
             <li key={order.id}>
               <Link to={`/my-orders/${order.id}`}>Order #{order.id}</Link> — $
-              {order.total.toFixed(2)} —{' '}
+              {order.total.toFixed(2)} — {statusLabel(order.status)} -{' '}
               {new Date(order.createdAt).toLocaleString()}
             </li>
           ))}
