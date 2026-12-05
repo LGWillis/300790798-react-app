@@ -262,6 +262,26 @@ button:disabled {
   margin-top: 1rem;
 }
 
+body {
+  overflow-wrap: break-word;
+}
+
+.nav-greeting {
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  button,
+  .button-link {
+    min-height: 44px;
+  }
+
+  .qty-controls button {
+    min-width: 44px;
+  }
+}
+
+
 @media (min-width: 700px) {
   main {
     display: grid;
@@ -299,5 +319,50 @@ button:disabled {
 
   section {
     padding: 1rem;
+  }
+
+  .nav-user {
+    flex-basis: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+  }
+
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table-wrap tr {
+    border: 2px solid #e6b689;
+    margin-bottom: 1rem;
+    background-color: #fffaf4;
+  }
+
+  .table-wrap td {
+    border: none;
+    border-bottom: 1px solid #f0dfcf;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .table-wrap td:last-child {
+    border-bottom: none;
+  }
+
+  .table-wrap td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #855f42;
   }
 }
