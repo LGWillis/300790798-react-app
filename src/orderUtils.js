@@ -5,3 +5,7 @@ export function getOrderDetails(cookies, quantities) {
 
   return { items, totalCount, totalPrice };
 }
+
+export function statusLabel(status) {
+  return status === 'cancelled' ? 'Cancelled' : 'Placed';
+}

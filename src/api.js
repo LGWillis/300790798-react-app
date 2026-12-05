@@ -75,3 +75,10 @@ export function register(username, email, password) {
     body: JSON.stringify({ username, email, password }),
   });
 }
+
+export function cancelOrder(id) {
+  return request(`/orders/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'cancelled' }),
+  });
+}

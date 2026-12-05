@@ -9,7 +9,7 @@ A React + Vite storefront for Luke's Cookies. Visitors can browse the cookie lin
 
 ### Backend
 
-1. Create a MySQL database named `recipe_app`, then run `recipe.sql` followed by `cookie_orders.sql` (both are in the backend repository).
+1. Create a MySQL database named `cookie_app`, then run `recipe.sql` followed by `cookie_orders.sql` (both are in the backend repository, might have to alter them to use cookie_app and not recipe_app)
 2. Copy `.env.example` to `.env` and fill in the values: `SESSION_SECRET`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and optionally `DB_HOST` and `FRONTEND_ORIGIN`.
 3. Run `npm install`, then `node server.js`. The API runs at `http://localhost:3000`.
 
