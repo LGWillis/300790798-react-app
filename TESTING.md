@@ -1,6 +1,6 @@
 # Testing
 
-All tests were done in the browser (with the Network panel open), in Postman for the API, and with MySQL queries for the database. Each test was run on the local version and again on the deployed version.
+All tests were done in the browser (with the Network panel open), in Postman for the API, and MySQL queries for the database. Each test was run on the local version and again on the deployed version.
 
 The tests are grouped by the categories the assignment requires.
 
@@ -9,7 +9,7 @@ The tests are grouped by the categories the assignment requires.
 | Test | Expected result | Local | Live |
 |------|-----------------|-------|------|
 | New customer: browse the menu, add cookies, open the cart, go to checkout (redirected to login), sign up, place the order | Redirected to login, then back to checkout with the cart intact. The confirmation shows an order number and total | Pass | |
-| Returning customer: log in, open My Orders, open an order | The order shows the correct items and total | Pass | |
+| Returning customer: log in, open My Orders, open an order | The order shows the correct items and total | Pass | Pass |
 
 ## 2. Form Validation
 
@@ -17,7 +17,7 @@ The tests are grouped by the categories the assignment requires.
 |------|-----------------|-------|------|
 | Log in with empty fields, a malformed email, and a wrong password | Each shows a clear message. The first two send no request | Pass | |
 | Sign up with empty fields, a short username, a bad email, a short password, mismatched passwords, and an email already in use | Each is rejected with a clear message | Pass | |
-| Try to order more than 12 of one cookie | Rejected with a message | Pass | |
+| Try to order more than 12 of one cookie | Rejected with a message | Pass | Pass |
 
 ## 3. Data Creation and Retrieval
 
@@ -25,7 +25,7 @@ The tests are grouped by the categories the assignment requires.
 |------|-----------------|-------|------|
 | Sign up, log out, then log in again | The account was saved and login works | Pass | |
 | Place an order, log out, close the browser, and log back in | The order is still listed with the right items and total | Pass | |
-| Log in as a second user | Only that user's own orders are shown | Pass | |
+| Log in as a second user | Only that user's own orders are shown | Pass | Pass |
 
 ## 4. Updating Data
 
