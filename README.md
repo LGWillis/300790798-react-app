@@ -2,7 +2,7 @@
 
 A full-stack web application for browsing and ordering cookies from Luke's Cookies, a small cookie business serving the Rio Grande area. Visitors can browse the lineup and build a cart without an account. To place an order they create an account or log in, and then they can review and cancel their past orders.
 
-**Live site:** 
+**Live site:** https://300790798-react-app.vercel.app/
 
 The original proposal is kept unchanged in [`PROJECT_PLAN.md`](PROJECT_PLAN.md). Differences between the plan and the finished application are listed later here.
 
@@ -23,9 +23,17 @@ Rio Grande residents have no way to view and buy the cookies online. The primary
 
 ## Technology
 
-| Frontend  | React 19, Vite, React Router, plain CSS |
-| Backend   | Node.js, Express 5, `express-session`, `bcrypt`, `express-rate-limit`, `cors` |
-| Database  | MySQL (`mysql2` connection pool) |
+### Local Development
+* **Runtime & Server:** Node.js (`express`, `express-session`, `cors`, `express-rate-limit`, `dotenv`)
+* **Frontend:** React / Vite (`npm run dev` locally)
+* **Database:** MySQL (`mysql2`) — local MySQL instance or TiDB Cloud (`DB_SSL=true`)
+* **Configuration:** Local `.env` files for environment variables
+
+### Hosting & Production
+* **Frontend Hosting:** Vercel (SPA rewrites configured via `vercel.json`)
+* **Backend Hosting:** Render (Node.js web service with proxy trust enabled)
+* **Cloud Database:** TiDB Cloud (`mysql2` over TLS/SSL with `DB_SSL=true`)
+* **Session & Auth:** `express-session` with cross-site cookie settings (`SameSite=None`, `Secure`) and `FRONTEND_ORIGIN` CORS allowlist
 
 ## Evaluating the Application
 
