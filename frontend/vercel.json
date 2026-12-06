@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-SERVICE.onrender.com/:path*" },
+    { "source": "/api/:path*", "destination": "https://three00790798-react-app.onrender.com" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
