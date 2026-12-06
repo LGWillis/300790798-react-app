@@ -24,12 +24,6 @@ const PORT = process.env.PORT || 3000;
 
 const app = express();
 
-// Behind a hosting platform's proxy, trust one hop so that secure cookies
-// and client IP addresses work correctly
-if (isProduction) {
-    app.set("trust proxy", 1);
-}
-
 app.use(cors({
     origin: (process.env.FRONTEND_ORIGIN || "http://localhost:5173")
         .split(",")
