@@ -75,11 +75,6 @@ app.get("/", (req, res) => {
     res.json({ message: "API is running" });
 });
 
-// TEMPORARY: remove after checking the client IP
-app.get("/debug-ip", (req, res) => {
-    res.json({ ip: req.ip, forwardedFor: req.headers["x-forwarded-for"] });
-});
-
 app.use((req, res) => {
     res.status(404).json({ error: "Not found" });
 });
