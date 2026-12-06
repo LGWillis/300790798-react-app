@@ -5,10 +5,6 @@ if (!process.env.SESSION_SECRET) {
     process.exit(1);
 }
 
-if (isProduction) {
-    app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS) || 1);
-}
-
 const express = require("express");
 const session = require("express-session");
 const cors = require("cors");
@@ -23,6 +19,11 @@ const isProduction = process.env.NODE_ENV === "production";
 const PORT = process.env.PORT || 3000;
 
 const app = express();
+
+if (isProduction) {
+    app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS) || 1);
+}
+
 
 app.use(cors({
     origin: (process.env.FRONTEND_ORIGIN || "http://localhost:5173")
