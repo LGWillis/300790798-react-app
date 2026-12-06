@@ -5,8 +5,8 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uq_users_email (email),
-    UNIQUE KEY uq_users_username (username)
-);
+    UNIQUE KEY uq_users_username (username),
+) DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci; 
 
 CREATE TABLE cookies (
     id INT PRIMARY KEY,
