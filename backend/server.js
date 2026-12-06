@@ -5,6 +5,10 @@ if (!process.env.SESSION_SECRET) {
     process.exit(1);
 }
 
+if (isProduction) {
+    app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS) || 1);
+}
+
 const express = require("express");
 const session = require("express-session");
 const cors = require("cors");
@@ -74,6 +78,11 @@ app.use("/orders", orderRoutes);
 
 app.get("/", (req, res) => {
     res.json({ message: "API is running" });
+});
+
+// TEMPORARY: remove after checking the client IP
+app.get("/debug-ip", (req, res) => {
+    res.json({ ip: req.ip, forwardedFor: req.headers["x-forwarded-for"] });
 });
 
 app.use((req, res) => {
